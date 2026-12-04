@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: pytest
+      - name: Offline regression evaluation (plain workflow)
+        run: python -m evals.run_evals --mode replay --workflow plain --report evals/report_replay.md
+      - name: Offline regression evaluation (LangGraph workflow)
+        run: python -m evals.run_evals --mode replay --workflow langgraph --report evals/report_replay_langgraph.md
+      - name: Study dry run (synthetic trials, scripted model)
+        run: |
+          python -m study.sample_trials --offline --out dryrun/trials.jsonl --manifest dryrun/manifest.json
+          python -m study.run_study --scripted --trials dryrun/trials.jsonl --out dryrun/outputs.jsonl
+          python -m study.score --trials dryrun/trials.jsonl --outputs dryrun/outputs.jsonl --manifest dryrun/manifest.json --outdir dryrun/results
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: evals/report_replay*
