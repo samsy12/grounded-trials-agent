@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review Queue</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Review queue</h1>
+      <p class="lede">Answers that failed verification wait here. Each decision is recorded with a timestamp.</p>
+    </header>
+    <form id="token-form" class="ask" autocomplete="off">
+      <label for="token">Reviewer token</label>
+      <div class="row">
+        <input id="token" type="password" required>
+        <button type="submit">Load pending items</button>
+      </div>
+    </form>
+    <section id="items" aria-live="polite"></section>
+    <footer class="foot"><a href="/">Back to questions</a></footer>
+  </main>
+  <script src="/static/review.js"></script>
+</body>
+</html>

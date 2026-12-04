@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded Trials Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Grounded Trials Agent</h1>
+      <p class="lede">Ask about clinical trials and published studies. Every statement in an answer cites
+        ClinicalTrials.gov or PubMed, and answers that fail verification go to a person for review.</p>
+      <p class="notice" role="note">Research information only, not medical advice. Do not enter patient information.</p>
+      <p id="mode-banner" class="banner" role="status" hidden></p>
+    </header>
+
+    <form id="ask-form" class="ask" autocomplete="off">
+      <label for="question">Question</label>
+      <textarea id="question" name="question" rows="3" maxlength="500" required
+        placeholder="e.g. Which phase 3 prostate cancer trials are recruiting in Los Angeles?"></textarea>
+      <div class="row">
+        <div class="examples" id="examples" aria-label="Example questions"></div>
+        <button type="submit" id="ask-button">Ask</button>
+      </div>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden></section>
+
+    <footer class="foot">
+      <a href="/api/metrics">Metrics</a> · <a href="/review">Review queue</a> · Data: ClinicalTrials.gov and PubMed
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
