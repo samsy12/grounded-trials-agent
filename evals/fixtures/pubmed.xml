@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST DATA. Same structure as PubMed efetch XML, but the articles and PMIDs (99...) are invented. -->
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>99000101</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue><PubDate><Year>2025</Year></PubDate></JournalIssue>
+          <Title>Journal of Example Urology</Title>
+        </Journal>
+        <ArticleTitle>PSMA PET detection of recurrent prostate cancer after prostatectomy: a synthetic cohort study.</ArticleTitle>
+        <Abstract>
+          <AbstractText Label="BACKGROUND">PSMA PET is used to locate recurrent prostate cancer when PSA rises after radical prostatectomy.</AbstractText>
+          <AbstractText Label="METHODS">We reviewed 412 men with biochemical recurrence who underwent PSMA PET.</AbstractText>
+          <AbstractText Label="RESULTS">PSMA PET detected recurrent disease in 74% of men, and detection was more frequent at higher PSA levels.</AbstractText>
+          <AbstractText Label="CONCLUSIONS">PSMA PET frequently locates recurrent prostate cancer and can guide salvage treatment.</AbstractText>
+        </Abstract>
+        <AuthorList>
+          <Author><LastName>Example</LastName><Initials>A</Initials></Author>
+          <Author><LastName>Sample</LastName><Initials>B</Initials></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>99000102</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue><PubDate><Year>2024</Year></PubDate></JournalIssue>
+          <Title>Example Reviews in Oncology</Title>
+        </Journal>
+        <ArticleTitle>Intensifying androgen deprivation therapy in metastatic hormone-sensitive prostate cancer: a synthetic review.</ArticleTitle>
+        <Abstract>
+          <AbstractText>Adding a second systemic agent to androgen deprivation therapy is now common in metastatic hormone-sensitive prostate cancer. This review summarizes how treatment intensification is chosen.</AbstractText>
+        </Abstract>
+        <AuthorList>
+          <Author><LastName>Placeholder</LastName><Initials>C</Initials></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>99000111</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue><PubDate><MedlineDate>2025 Jan-Feb</MedlineDate></PubDate></JournalIssue>
+          <Title>Example Bladder Journal</Title>
+        </Journal>
+        <ArticleTitle>Treatment options for BCG-unresponsive non-muscle-invasive bladder cancer: a synthetic review.</ArticleTitle>
+        <Abstract>
+          <AbstractText>Patients with BCG-unresponsive non-muscle-invasive bladder cancer who cannot undergo radical cystectomy may receive intravesical or systemic therapies, many of which are being tested in trials.</AbstractText>
+        </Abstract>
+        <AuthorList>
+          <Author><LastName>Demo</LastName><Initials>D</Initials></Author>
+          <Author><LastName>Mock</LastName><Initials>E</Initials></Author>
+          <Author><LastName>Trial</LastName><Initials>F</Initials></Author>
+          <Author><LastName>Extra</LastName><Initials>G</Initials></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>

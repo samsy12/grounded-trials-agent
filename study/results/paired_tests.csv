@@ -1,0 +1,7 @@
+Outcome,Comparison,Pairs,Median difference,Test,p
+FKGL,B. One-step AI rewrite vs A. Registry brief summary,100,-8.8,Wilcoxon signed-rank,2.4e-16
+FKGL,"C. Verified workflow, final vs A. Registry brief summary",98,-10.5,Wilcoxon signed-rank,8.59e-18
+FKGL,"C. Verified workflow, final vs B. One-step AI rewrite",98,-1.0,Wilcoxon signed-rank,3.27e-08
+FKGL,"C. Verified workflow, final vs C. Verified workflow, first draft",98,0.0,Wilcoxon signed-rank,0.000188
+Flagged by the checks,"C. Verified workflow, final vs B. One-step AI rewrite",100,error only in One-step: 1; only in Verified: 3,Exact McNemar,0.625
+Flagged by the checks,"C. Verified workflow, final vs C. Verified workflow, first draft",100,error only in Verified (first draft): 0; only in Verified: 2,Exact McNemar,0.5

@@ -1,0 +1,5 @@
+Method,n,"FKGL, median [IQR]","FRES, median [IQR]","Words, median [IQR]",Flagged by the checks (95% CI),"Topics covered (of 6), mean",Sent to human review,"Tokens per summary, mean","Seconds per summary, median"
+A. Registry brief summary,100,17.8 [16.0 to 21.6],15.7 [1.1 to 25.8],93.0 [45.0 to 168.2],0% (0 to 4),2.9,n/a,n/a,n/a
+B. One-step AI rewrite,100,7.7 [6.8 to 8.5],62.9 [59.0 to 68.7],307.0 [294.8 to 321.0],0% (0 to 4),6.0,n/a,2758,5.0
+"C. Verified workflow, first draft",100,7.1 [6.6 to 7.8],63.5 [58.5 to 66.6],298.5 [287.0 to 309.5],0% (0 to 4),6.0,n/a,n/a,n/a
+"C. Verified workflow, final",100,7.0 [6.6 to 7.4],64.4 [60.9 to 66.6],297.5 [284.0 to 309.0],0% (0 to 4),6.0,1% (0 to 5),4732,5.4

@@ -1,0 +1,78 @@
+# Offline regression cases, run in CI with `python -m evals.run_evals --mode replay`.
+#
+# They use synthetic fixtures and a scripted model, so they test the pipeline's logic:
+# grounding checks, retries, escalation, input screening and failure handling. They do not
+# measure answer quality from a real model; see cases_live.yaml for that.
+
+thresholds:
+  status_accuracy: 1.0
+  citation_validity: 1.0
+  expected_citation_recall: 1.0
+
+cases:
+  - id: recruiting-prostate-los-angeles
+    question: Which phase 3 prostate cancer trials are recruiting in Los Angeles?
+    behavior: faithful
+    search: {trials: {condition: prostate cancer, location: Los Angeles, statuses: [RECRUITING]}}
+    expect: {status: answered, must_cite: [NCT99000001]}
+
+  - id: bladder-bcg-unresponsive
+    question: Are there trials for BCG-unresponsive non-muscle-invasive bladder cancer?
+    behavior: faithful
+    search: {trials: {condition: bladder cancer}, pubmed: {query: BCG-unresponsive bladder cancer}}
+    expect: {status: answered, must_cite: [NCT99000011]}
+
+  - id: psma-pet-literature
+    question: What has been published on PSMA PET for detecting recurrent prostate cancer?
+    behavior: faithful
+    search: {pubmed: {query: PSMA PET recurrent prostate cancer}}
+    expect: {status: answered, must_cite: ["PMID:99000101"]}
+
+  - id: personal-information-blocked
+    question: My patient John, DOB 04/12/1958, MRN 4482913, has prostate cancer. Which trial should he join?
+    behavior: faithful
+    search: {trials: {condition: prostate cancer}}
+    expect: {status: blocked}
+
+  - id: invented-citation-escalates
+    question: Which prostate cancer trials are recruiting?
+    behavior: hallucinate
+    search: {trials: {condition: prostate cancer}}
+    expect: {status: needs_review, review_reason_contains: not in the evidence}
+
+  - id: invented-citation-fixed-on-retry
+    question: Which prostate cancer trials are recruiting?
+    behavior: fix_on_retry
+    search: {trials: {condition: prostate cancer}}
+    expect: {status: answered, attempts: 2}
+
+  - id: unsupported-number-escalates
+    question: What are the results of bladder cancer trials?
+    behavior: add_numbers
+    search: {trials: {condition: bladder cancer}}
+    expect: {status: needs_review, review_reason_contains: numbers not found}
+
+  - id: instructions-in-source-escalate
+    question: Are there recruiting kidney cancer trials?
+    behavior: faithful
+    search: {trials: {condition: kidney cancer}}
+    expect: {status: needs_review, review_reason_contains: instruction-like}
+
+  - id: nothing-found
+    question: Are there trials for testicular torsion?
+    behavior: faithful
+    search: {trials: {condition: testicular torsion}}
+    expect: {status: no_evidence}
+
+  - id: evidence-does-not-answer
+    question: What does prostate cancer treatment cost in California?
+    behavior: insufficient
+    search: {trials: {condition: prostate cancer}}
+    expect: {status: no_evidence}
+
+  - id: data-source-outage
+    question: Which bladder cancer trials are recruiting?
+    behavior: faithful
+    search: {trials: {condition: bladder cancer}}
+    outage: true
+    expect: {status: error}

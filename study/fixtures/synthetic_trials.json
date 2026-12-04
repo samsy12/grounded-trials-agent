@@ -1,0 +1,624 @@
+{
+ "_comment": "SYNTHETIC TEST DATA in the shape of ClinicalTrials.gov API v2 records. The trials and IDs (NCT98...) are invented.",
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000001",
+     "briefTitle": "UX-101 With Hormone Therapy for Metastatic Prostate Cancer (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Oncology Group"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests whether adding UX-101 to hormone therapy helps men with metastatic hormone-sensitive prostate cancer live longer without their cancer growing.",
+     "detailedDescription": "Participants are randomly assigned to UX-101 tablets plus androgen deprivation therapy or to placebo plus androgen deprivation therapy. Scans are done every 12 weeks. Treatment continues until the cancer grows or side effects become too severe."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Prostate Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 600,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "UX-101"
+      },
+      {
+       "type": "DRUG",
+       "name": "Androgen deprivation therapy"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: men aged 18 years or older; metastatic prostate adenocarcinoma. Exclusion Criteria: prior chemotherapy for metastatic disease.",
+     "sex": "MALE",
+     "minimumAge": "18 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Radiographic progression-free survival",
+       "timeFrame": "Up to 5 years"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      },
+      {
+       "facility": "Example Cancer Institute",
+       "city": "Seattle",
+       "state": "Washington",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000002",
+     "briefTitle": "Focal Laser Ablation for Intermediate-Risk Prostate Cancer (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Urology Foundation"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests whether treating only the tumor area with a laser can control intermediate-risk prostate cancer while protecting urinary and sexual function.",
+     "detailedDescription": "Men with one MRI-visible tumor receive focal laser ablation under MRI guidance. A biopsy is done at 12 months to check for remaining cancer. Quality of life questionnaires are completed every 3 months."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Prostate Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 80,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "PROCEDURE",
+       "name": "MRI-guided focal laser ablation"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: intermediate-risk localized prostate cancer visible on MRI; age 40 to 80 years.",
+     "sex": "MALE",
+     "minimumAge": "40 Years",
+     "maximumAge": "80 Years",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Absence of clinically significant cancer on biopsy",
+       "timeFrame": "12 months"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000011",
+     "briefTitle": "Intravesical UX-202 for BCG-Unresponsive Non-Muscle-Invasive Bladder Cancer (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Therapeutics"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests UX-202, a gene therapy placed directly into the bladder, for people whose early bladder cancer no longer responds to BCG.",
+     "detailedDescription": "UX-202 is given through a catheter into the bladder every 3 months for up to 1 year. Cystoscopy and urine tests are done every 3 months to check whether the cancer has gone away."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Bladder Cancer",
+      "Non-muscle Invasive Bladder Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 120,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "GENETIC",
+       "name": "UX-202"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: BCG-unresponsive non-muscle-invasive bladder cancer; not able or not willing to have the bladder removed.",
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Complete response rate",
+       "timeFrame": "3 months"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000012",
+     "briefTitle": "Blue-Light Cystoscopy for Bladder Cancer Surveillance (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "NOT_YET_RECRUITING",
+     "startDateStruct": {
+      "date": "2027-01"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2029-01"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Bladder Consortium"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study compares blue-light and white-light cystoscopy for finding bladder cancer that comes back after treatment.",
+     "detailedDescription": "Participants are randomly assigned to surveillance with blue-light or white-light cystoscopy for 2 years."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Bladder Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 300,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DEVICE",
+       "name": "Blue-light cystoscopy"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: resected non-muscle-invasive bladder cancer under surveillance.",
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Recurrence detection rate",
+       "timeFrame": "2 years"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example University Hospital",
+       "city": "Chicago",
+       "state": "Illinois",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000021",
+     "briefTitle": "Adjuvant UX-303 After Kidney Cancer Surgery (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Kidney Cancer Network"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests whether UX-303 given after surgery lowers the chance that high-risk kidney cancer comes back.",
+     "detailedDescription": "After nephrectomy, participants receive UX-303 or placebo by vein every 3 weeks for 1 year and are followed with scans."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Kidney Cancer",
+      "Renal Cell Carcinoma"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 900,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "UX-303"
+      },
+      {
+       "type": "DRUG",
+       "name": "Placebo"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: complete resection of high-risk renal cell carcinoma within 12 weeks.",
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Disease-free survival",
+       "timeFrame": "Up to 5 years"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      },
+      {
+       "facility": "Example Kidney Center",
+       "city": "Houston",
+       "state": "Texas",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000022",
+     "briefTitle": "Stereotactic Radiation for Small Kidney Tumors (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Radiation Group"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests focused radiation as an alternative to surgery for older adults with small kidney tumors.",
+     "detailedDescription": "Participants receive 3 radiation treatments over 1 week. Imaging is repeated every 6 months for 2 years."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Kidney Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ],
+     "enrollmentInfo": {
+      "count": 60,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "RADIATION",
+       "name": "Stereotactic body radiation therapy"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: kidney tumor 4 cm or smaller; age 60 years or older; not a good candidate for surgery.",
+     "sex": "ALL",
+     "minimumAge": "60 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Local control",
+       "timeFrame": "2 years"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000031",
+     "briefTitle": "Reduced-Dose Chemotherapy for Good-Risk Testicular Cancer (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Germ Cell Consortium"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests whether fewer cycles of chemotherapy work as well as the standard number for good-risk testicular cancer.",
+     "detailedDescription": "Participants receive either 3 or 2 cycles of chemotherapy, each 21 days long, and are followed for 3 years."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Testicular Cancer",
+      "Germ Cell Tumor"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE3"
+     ],
+     "enrollmentInfo": {
+      "count": 400,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Carboplatin"
+      },
+      {
+       "type": "DRUG",
+       "name": "Etoposide"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: good-risk metastatic germ cell tumor; age 15 to 50 years.",
+     "sex": "MALE",
+     "minimumAge": "15 Years",
+     "maximumAge": "50 Years",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Progression-free survival",
+       "timeFrame": "3 years"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT98000032",
+     "briefTitle": "Exercise Program During Testicular Cancer Treatment (Synthetic)"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING",
+     "startDateStruct": {
+      "date": "2025-02"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2028-06"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Example Survivorship Program"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This study tests whether a supervised exercise program reduces fatigue during chemotherapy for testicular cancer.",
+     "detailedDescription": "Participants exercise with a trainer 3 times a week for 12 weeks and complete fatigue questionnaires."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Testicular Cancer"
+     ]
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "NA"
+     ],
+     "enrollmentInfo": {
+      "count": 50,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "BEHAVIORAL",
+       "name": "Supervised exercise program"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria: starting chemotherapy for testicular cancer.",
+     "sex": "MALE",
+     "minimumAge": "18 Years",
+     "maximumAge": "",
+     "healthyVolunteers": false
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Fatigue score",
+       "timeFrame": "12 weeks"
+      }
+     ]
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Example Medical Center",
+       "city": "Los Angeles",
+       "state": "California",
+       "country": "United States"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

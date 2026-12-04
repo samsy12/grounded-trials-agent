@@ -1,0 +1,3 @@
+Method,Trials run twice,"FKGL difference between runs, mean absolute",Same error flag in both runs
+B. One-step AI rewrite,20,0.97,100%
+"C. Verified workflow, final",20,0.47,100%
