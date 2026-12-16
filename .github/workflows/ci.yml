@@ -6,16 +6,34 @@ on:
 
 jobs:
   test:
+    name: Python tests and evaluations (SQLite and PostgreSQL)
     runs-on: ubuntu-latest
+    # A real PostgreSQL server next to the job. The database tests run on SQLite always and,
+    # because TEST_DATABASE_URL is set here, on this server as well.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gta_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/gta_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - name: Install
         run: pip install -r requirements-dev.txt
-      - name: Unit tests
+      - name: Unit, API and database tests
         run: pytest
       - name: Offline regression evaluation (plain workflow)
         run: python -m evals.run_evals --mode replay --workflow plain --report evals/report_replay.md
@@ -28,7 +46,49 @@ jobs:
           python -m study.score --trials dryrun/trials.jsonl --outputs dryrun/outputs.jsonl --manifest dryrun/manifest.json --outdir dryrun/results
       - name: Upload evaluation report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: evaluation-report
           path: evals/report_replay*
+
+  web:
+    name: JavaScript tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The front end has no dependencies, so there is nothing to install: the runner's own
+      # Node.js runs the tests with its built-in test runner.
+      - name: Unit tests for the dashboard's chart and formatting code
+        run: |
+          node --version
+          npm test
+
+  container:
+    name: Container image builds and serves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image that is deployed
+        run: docker build -t grounded-trials-agent .
+      - name: Start it in offline demo mode
+        run: >-
+          docker run -d --name app -p 8080:8080
+          -e DEMO_MODE=1 -e WORKFLOW=langgraph -e REVIEW_TOKEN=ci-token -e DAILY_QUESTION_LIMIT=5
+          grounded-trials-agent
+      - name: Smoke test (health, one question end to end, dashboard data, pages)
+        run: |
+          for attempt in $(seq 1 30); do
+            curl -fsS http://localhost:8080/api/health > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/api/health | tee /dev/stderr | grep -q '"database":"sqlite"'
+          curl -fsS -X POST http://localhost:8080/api/ask -H 'Content-Type: application/json' \
+            -d '{"question": "Which prostate cancer trials are recruiting?"}' | tee /dev/stderr | grep -q '"status":"answered"'
+          curl -fsS 'http://localhost:8080/api/dashboard?days=7' | tee /dev/stderr | grep -q '"questions_today":1'
+          curl -fsS -H 'X-Review-Token: ci-token' http://localhost:8080/api/runs | grep -q '"workflow":"langgraph"'
+          curl -fsS http://localhost:8080/dashboard | grep -q 'Operations dashboard'
+          curl -fsS http://localhost:8080/static/lib/charts.js | grep -q 'export function stackColumns'
+          test "$(docker exec app whoami)" = "appuser"
+      - name: Container log
+        if: always()
+        run: docker logs app
