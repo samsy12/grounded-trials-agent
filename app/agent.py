@@ -18,6 +18,7 @@ from .guardrails import INJECTION_FLAG, screen_input, validate_draft
 from .llm import ChatModel, LLMError, LLMResponse, assistant_message, json_from_text
 from .retrieval import ShownDoc, format_evidence, select_evidence
 from .review import ReviewQueue
+from .store import Store
 from .schemas import AgentResult, Citation, DraftAnswer, normalize_citation
 from .sources.clinicaltrials import ClinicalTrialsClient
 from .sources.pubmed import PubMedClient
@@ -56,18 +57,19 @@ class Agent:
         trials: ClinicalTrialsClient,
         pubmed: PubMedClient,
         settings: Settings | None = None,
-        review_queue: ReviewQueue | None = None,
+        store: Store | None = None,
     ):
         self.llm = llm
         self.trials = trials
         self.pubmed = pubmed
         self.settings = settings or Settings()
-        self.review_queue = review_queue or ReviewQueue(self.settings.review_queue_path)
+        self.store = store or Store.open(self.settings.database_url)
+        self.review_queue = ReviewQueue(self.store)
 
     # --- public entry point ------------------------------------------------------------
 
     def run(self, question: str) -> AgentResult:
-        tracer = Tracer(self.settings.trace_dir)
+        tracer = Tracer(self.store)
         started = time.perf_counter()
         usage: Counter[str] = Counter()
         question = " ".join((question or "").split())
@@ -83,17 +85,20 @@ class Agent:
             )
             tracer.finish(
                 status=result.status,
+                workflow="plain",
+                model=self.settings.model_label,
                 latency_ms=result.latency_ms,
                 attempts=result.attempts,
                 usage=result.usage,
                 review_id=result.review_id,
+                considered=[c.model_dump() for c in result.considered],
                 cited=[c.id for c in result.citations],
             )
             return result
 
-        # 1. Screen the input before it is logged or sent anywhere.
+        # 1. Screen the input before it is stored or sent anywhere.
         found_phi = screen_input(question)
-        tracer.question = "[redacted: possible personal health information]" if found_phi else question
+        tracer.question = "" if found_phi else question
         tracer.event("screen_input", phi_found=found_phi)
         if not question:
             return finish("blocked", message="Please enter a question.")

@@ -22,7 +22,6 @@ from typing import Any
 import yaml
 
 from app.config import Settings
-from app.review import ReviewQueue
 from app.schemas import AgentResult
 from app.sources import ClinicalTrialsClient, PubMedClient
 
@@ -34,11 +33,11 @@ def replay_agent(case: dict[str, Any], workdir: Path, workflow: str = "plain") -
     from evals.fakes import FixtureHttp, ScriptedLLM
 
     http = FixtureHttp(outage=bool(case.get("outage")))
-    settings = Settings(trace_dir=None, review_queue_path=str(workdir / f"{case['id']}-reviews.jsonl"),
-                        workflow=workflow)
+    # Each case gets its own throwaway SQLite database, so cases cannot affect each other.
+    settings = Settings(database_url=f"sqlite:///{workdir / (case['id'] + '.db')}", workflow=workflow)
     llm = ScriptedLLM(case.get("behavior", "faithful"), case.get("search"))
     cls = agent_class(settings)
-    return cls(llm, ClinicalTrialsClient(http), PubMedClient(http), settings, ReviewQueue(settings.review_queue_path))
+    return cls(llm, ClinicalTrialsClient(http), PubMedClient(http), settings)
 
 
 def live_agent(workdir: Path, workflow: str | None = None) -> Any:
@@ -47,9 +46,9 @@ def live_agent(workdir: Path, workflow: str | None = None) -> Any:
     base = Settings.from_env()
     if not base.llm_configured:
         sys.exit("Set LLM_MODEL (and LLM_API_KEY) in your environment or .env before a live run.")
-    settings = replace(base, trace_dir=str(workdir / "traces"), review_queue_path=str(workdir / "reviews.jsonl"),
-                       workflow=workflow or base.workflow)
-    agent = build_agent(settings, ReviewQueue(settings.review_queue_path))
+    # A live evaluation writes to a throwaway database, never to the one in DATABASE_URL.
+    settings = replace(base, database_url=f"sqlite:///{workdir / 'live-eval.db'}", workflow=workflow or base.workflow)
+    agent = build_agent(settings)
     assert agent is not None
     return agent
 

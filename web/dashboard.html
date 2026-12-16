@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Grounded Trials Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page wide viz-root">
+    <header class="masthead">
+      <h1>Operations dashboard</h1>
+      <p class="lede">Each question the agent handles is saved to a SQL database with its steps, its sources and
+        how it ended. Everything on this page is computed from those tables.</p>
+      <p id="service" class="meta"></p>
+    </header>
+
+    <div class="filters">
+      <fieldset class="segmented" id="range">
+        <legend class="visually-hidden">Period</legend>
+        <label><input type="radio" name="days" value="7"><span>Last 7 days</span></label>
+        <label><input type="radio" name="days" value="30" checked><span>Last 30 days</span></label>
+        <label><input type="radio" name="days" value="90"><span>Last 90 days</span></label>
+      </fieldset>
+      <span class="filters-note">Days are counted in UTC.</span>
+      <label class="switch" title="Adds line patterns to the chart colors, for readers who cannot tell the colors apart">
+        <input type="checkbox" id="patterns"> Patterns
+      </label>
+    </div>
+
+    <p id="load-error" class="banner" role="alert" hidden></p>
+
+    <div id="content">
+      <section class="tiles" id="tiles" aria-label="Key numbers"></section>
+      <figure class="card" id="daily-card"></figure>
+      <div class="card-row">
+        <figure class="card" id="outcomes-card"></figure>
+        <figure class="card" id="steps-card"></figure>
+      </div>
+      <section class="card" id="sources-card"></section>
+    </div>
+
+    <section class="card" id="runs-card">
+      <div class="card-head">
+        <div>
+          <h2>Runs and traces</h2>
+          <p class="card-sub">For reviewers. Questions are text people typed, so this part needs the reviewer token.
+            Refused questions are counted but their text is never stored.</p>
+        </div>
+      </div>
+      <form id="token-form" class="row compact" autocomplete="off">
+        <label class="visually-hidden" for="token">Reviewer token</label>
+        <input id="token" type="password" placeholder="Reviewer token" required>
+        <label class="visually-hidden" for="status-filter">Outcome</label>
+        <select id="status-filter"></select>
+        <button type="submit">Show runs</button>
+      </form>
+      <div id="runs"></div>
+      <div id="trace"></div>
+    </section>
+
+    <footer class="foot">
+      <a href="/">Ask a question</a> · <a href="/review">Review queue</a> ·
+      <a href="/api/dashboard?days=30">This page's data as JSON</a>
+    </footer>
+  </main>
+  <div id="tooltip" class="tooltip viz-root" hidden></div>
+  <script type="module" src="/static/dashboard.js"></script>
+</body>
+</html>

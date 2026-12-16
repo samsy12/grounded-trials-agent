@@ -45,10 +45,13 @@ class Settings:
     ncbi_api_key: str | None = None
 
     # Operations.
-    trace_dir: str | None = "traces"
-    review_queue_path: str = "data/review_queue.jsonl"
+    # Where runs, traces and the review queue are stored: sqlite:///path/to/file.db (the default,
+    # no server needed) or postgresql://user:password@host/database.
+    database_url: str = "sqlite:///data/app.db"
     review_token: str | None = None
     rate_limit_per_minute: int = 20
+    daily_question_limit: int = 0  # questions sent to the model per UTC day, all users together; 0 = no cap
+    retention_days: int = 0  # delete stored questions and traces older than this many days; 0 = keep
 
     # Offline demo: synthetic data and a scripted model, for trying the UI without an API key.
     demo_mode: bool = False
@@ -59,6 +62,11 @@ class Settings:
     @property
     def llm_configured(self) -> bool:
         return bool(self.llm_model)
+
+    @property
+    def model_label(self) -> str:
+        """The model's name as shown by the API and recorded with each run."""
+        return "scripted (offline demo)" if self.demo_mode else (self.llm_model or "")
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -74,10 +82,11 @@ class Settings:
             evidence_top_k=_env_int("EVIDENCE_TOP_K", cls.evidence_top_k),
             ncbi_email=_env("NCBI_EMAIL"),
             ncbi_api_key=_env("NCBI_API_KEY"),
-            trace_dir=_env("TRACE_DIR", cls.trace_dir),
-            review_queue_path=_env("REVIEW_QUEUE_PATH") or cls.review_queue_path,
+            database_url=_env("DATABASE_URL") or cls.database_url,
             review_token=_env("REVIEW_TOKEN"),
             rate_limit_per_minute=_env_int("RATE_LIMIT_PER_MINUTE", cls.rate_limit_per_minute),
+            daily_question_limit=_env_int("DAILY_QUESTION_LIMIT", cls.daily_question_limit),
+            retention_days=_env_int("RETENTION_DAYS", cls.retention_days),
             demo_mode=(_env("DEMO_MODE") or "").lower() in ("1", "true", "yes"),
             workflow=(_env("WORKFLOW") or cls.workflow).lower(),
         )

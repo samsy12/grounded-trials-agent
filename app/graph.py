@@ -52,6 +52,7 @@ from .guardrails import INJECTION_FLAG, screen_input
 from .llm import ChatModel, LLMError, LLMResponse, ToolCall, assistant_message, json_from_text
 from .retrieval import format_evidence, select_evidence
 from .review import ReviewQueue
+from .store import Store
 from .schemas import AgentResult, Citation, Claim, DraftAnswer, EvidenceDoc, normalize_citation
 from .sources.clinicaltrials import ClinicalTrialsClient
 from .sources.pubmed import PubMedClient
@@ -112,14 +113,15 @@ class GraphAgent:
         trials: ClinicalTrialsClient,
         pubmed: PubMedClient,
         settings: Settings | None = None,
-        review_queue: ReviewQueue | None = None,
+        store: Store | None = None,
         checkpointer: Any = None,
     ):
         self.llm = llm
         self.trials = trials
         self.pubmed = pubmed
         self.settings = settings or Settings()
-        self.review_queue = review_queue or ReviewQueue(self.settings.review_queue_path)
+        self.store = store or Store.open(self.settings.database_url)
+        self.review_queue = ReviewQueue(self.store)
         # In-memory checkpoints last as long as the process. For paused reviews that survive
         # restarts, pass a persistent checkpointer (for example SqliteSaver or PostgresSaver).
         self.graph = self.build_graph().compile(checkpointer=checkpointer or InMemorySaver())
@@ -337,7 +339,6 @@ class GraphAgent:
                 "problems": state.get("problems", []),
                 "draft": state.get("draft"),
                 "evidence_ids": [d["id"] for d in state.get("shown", [])],
-                "workflow": "langgraph",
             }
         )
         return {
@@ -368,14 +369,14 @@ class GraphAgent:
 
     def run(self, question: str) -> AgentResult:
         request_id = uuid.uuid4().hex[:12]
-        tracer = Tracer(self.settings.trace_dir, request_id)
+        tracer = Tracer(self.store, request_id)
         started = time.perf_counter()
         question = " ".join((question or "").split())
 
         # Screen for personal information before the graph starts. The checkpointer saves the
         # input, so anything that reaches the graph is stored.
         found_phi = screen_input(question)
-        tracer.question = "[redacted: possible personal health information]" if found_phi else question
+        tracer.question = "" if found_phi else question
         if found_phi:
             tracer.event("screen_input", phi_found=found_phi)
             return self._result(tracer, started, {"status": "blocked", "question": question,
@@ -434,10 +435,12 @@ class GraphAgent:
         tracer.finish(
             status=result.status,
             workflow="langgraph",
+            model=self.settings.model_label,
             latency_ms=result.latency_ms,
             attempts=result.attempts,
             usage=result.usage,
             review_id=result.review_id,
+            considered=[c.model_dump() for c in result.considered],
             cited=[c.id for c in result.citations],
         )
         return result

@@ -1,0 +1,12 @@
+{
+  "name": "grounded-trials-agent-web",
+  "private": true,
+  "description": "Front end of the Grounded Trials Agent. No dependencies: the tests use Node's built-in test runner.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
