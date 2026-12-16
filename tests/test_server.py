@@ -33,16 +33,29 @@ def call(app, method, path, body=None, headers=None, raw=None):
         "scheme": "http", "path": path_only, "raw_path": path_only.encode(), "query_string": query.encode(),
         "root_path": "", "headers": header_list, "client": ("127.0.0.1", 5000), "server": ("testserver", 80),
     }
-    incoming = [{"type": "http.request", "body": payload, "more_body": False}]
     sent = []
 
-    async def receive():
-        return incoming.pop(0) if incoming else {"type": "http.disconnect"}
+    async def exchange():
+        # Behave like a real client: stay connected until the whole response has arrived, and
+        # only then report a disconnect. Since Starlette 1.8, FileResponse watches receive()
+        # while it sends a file and stops as soon as it sees a disconnect.
+        incoming = [{"type": "http.request", "body": payload, "more_body": False}]
+        finished = asyncio.Event()
 
-    async def send(message):
-        sent.append(message)
+        async def receive():
+            if incoming:
+                return incoming.pop(0)
+            await finished.wait()
+            return {"type": "http.disconnect"}
 
-    asyncio.run(app(scope, receive, send))
+        async def send(message):
+            sent.append(message)
+            if message["type"] == "http.response.body" and not message.get("more_body", False):
+                finished.set()
+
+        await app(scope, receive, send)
+
+    asyncio.run(exchange())
     start = next(m for m in sent if m["type"] == "http.response.start")
     content = b"".join(m.get("body", b"") for m in sent if m["type"] == "http.response.body")
     response_headers = {k.decode(): v.decode() for k, v in start["headers"]}

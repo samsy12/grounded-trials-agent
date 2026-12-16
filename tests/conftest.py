@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
@@ -48,3 +49,42 @@ def make_agent(tmp_path):
         return agent, http, model
 
     return build
+
+
+# --- failures on GitHub Actions ---------------------------------------------------------
+
+
+def _escape_data(text: str) -> str:
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_property(text: str) -> str:
+    return _escape_data(text).replace(":", "%3A").replace(",", "%2C")
+
+
+def pytest_terminal_summary(terminalreporter):
+    """On GitHub Actions, list every failing test in the run's Annotations box.
+
+    GitHub shows a job's full log only to signed-in users, but annotations appear on the run's
+    summary page, so the name of a failing test and its error can be read from there.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    root = Path(terminalreporter.config.rootpath).resolve()
+    reports = terminalreporter.stats.get("failed", []) + terminalreporter.stats.get("error", [])
+    for report in reports:
+        location = getattr(report, "location", None) or (report.nodeid.split("::")[0], None, "")
+        file, line = location[0], (location[1] or 0) + 1
+        crash = getattr(getattr(report, "longrepr", None), "reprcrash", None)
+        if crash is not None:
+            message = crash.message
+            crashed_in = Path(str(crash.path)).resolve()
+            if crashed_in.is_relative_to(root):  # point at the failing line when it is in this repository
+                file, line = crashed_in.relative_to(root).as_posix(), crash.lineno
+        else:
+            lines = str(getattr(report, "longrepr", "") or "failed").strip().splitlines()
+            message = lines[-1] if lines else "failed"
+        terminalreporter.write_line(
+            f"::error file={_escape_property(file)},line={line},title={_escape_property(report.nodeid)}"
+            f"::{_escape_data(message[:2000])}"
+        )
