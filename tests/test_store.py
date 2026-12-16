@@ -4,6 +4,7 @@ Every test here runs on SQLite and, when TEST_DATABASE_URL is set, on PostgreSQL
 so the same query text is checked on both.
 """
 
+import itertools
 import math
 import random
 from collections import Counter, defaultdict
@@ -63,6 +64,18 @@ def make_runs(store, n=160, seed=7):
         store.record_run(run)
         runs.append(run)
     return runs
+
+
+@pytest.fixture
+def ticking_clock(monkeypatch):
+    """Every time the store reads the clock it is one second later than the last time.
+
+    Stored times have millisecond resolution, and rows created within the same millisecond
+    are ordered by their random IDs. A test about time order therefore sets the clock.
+    """
+    seconds = itertools.count()
+    start = datetime(2026, 12, 15, 9, tzinfo=timezone.utc)
+    monkeypatch.setattr("app.store.utc_now", lambda: start + timedelta(seconds=next(seconds)))
 
 
 def nearest_rank(values, percent):
@@ -229,14 +242,15 @@ def test_a_source_is_stored_once_and_refreshed_when_seen_again(store):
     assert [(s["title"], s["times_cited"], s["times_shown"]) for s in top] == [("Updated title", 1, 2)]
 
 
-def test_review_queue_keeps_what_it_is_given_and_the_first_decision(store):
+def test_review_queue_keeps_what_it_is_given_and_the_first_decision(store, ticking_clock):
     draft = {"summary": "Résumé with \"quotes\" and a backslash \\ and 50%", "claims": [{"statement": "s", "citations": ["NCT1"]}],
              "insufficient_evidence": False}
     first = store.add_review({"request_id": "t-1", "question": "First?", "problems": ["a", "b"], "draft": draft,
                               "evidence_ids": ["NCT1", "PMID:2"]})
     second = store.add_review({"request_id": "t-2", "question": "Second?", "problems": [], "draft": None})
     pending = store.list_reviews()
-    assert [p["review_id"] for p in pending] == [first, second]
+    assert [p["review_id"] for p in pending] == [first, second]  # oldest first
+    assert pending[0]["created_at"] == "2026-12-15T09:00:00.000+00:00"
     assert pending[0]["draft"] == draft and pending[0]["problems"] == ["a", "b"]
     assert pending[0]["evidence_ids"] == ["NCT1", "PMID:2"] and pending[0]["status"] == "pending"
     assert pending[1]["draft"] is None and pending[1]["evidence_ids"] == []
