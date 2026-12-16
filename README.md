@@ -8,8 +8,8 @@ instead of to the user.
 > Research and portfolio project. Not medical advice, and not for use with patient data.
 
 It is a small full-stack application: a Python API, a SQL database (SQLite or PostgreSQL) that records
-every run, and a JavaScript front end with a monitoring dashboard. It ships as a container for Google
-Cloud Run.
+every run, and a JavaScript front end with a monitoring dashboard. It ships as a container, with a
+step-by-step guide for deploying it to Google Cloud Run.
 
 The repository also contains a [mini study](#mini-study-verified-lay-summaries-of-urologic-oncology-trials) that uses
 the same verification ideas to write and check plain-language summaries of urologic oncology trials. A companion
@@ -419,8 +419,8 @@ that it serves a question end to end.
   (SQLite or Postgres) would fix that.
 - The per-minute rate limit is in memory, so it applies per instance. The daily cap is in the
   database and holds across instances and restarts.
-- The deployment is a public demo, not a service people depend on: it has no uptime monitoring or
-  alerting, and backups are whatever the database provider keeps.
+- A deployment made with the guide would be a public demo, not a service people depend on: it would
+  have no uptime monitoring or alerting, and backups would be whatever the database provider keeps.
 - Patient data would need a model endpoint covered by a business associate agreement, access
   control, audit logs and a privacy review. This project avoids all of that by refusing patient data.
 
@@ -453,7 +453,7 @@ evals/             evaluation runner, cases, synthetic fixtures, scripted models
 study/             mini study: code, Colab notebook, data and results of the first run
 tests/             pytest suite; tests/js holds the JavaScript unit tests
 docs/              deployment guide and the dashboard picture
-Dockerfile         the image that CI builds and Cloud Run runs
+Dockerfile         the image that CI builds and smoke-tests
 package.json       runs the JavaScript tests (no dependencies)
 colab_quickstart.ipynb   run the agent on Google Colab
 ```
